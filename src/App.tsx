@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { MeshShell } from "@baditaflorin/mesh-common";
+import { MeshShell, initialMeshRoomId } from "@baditaflorin/mesh-common";
 import { StepCircle } from "./features/step/StepCircle";
 import { SettingsExtras } from "./features/settings/SettingsExtras";
 import { appConfig } from "./shared/config";
@@ -51,7 +51,7 @@ function randomWalkerName(): string {
 }
 
 export function App() {
-  const [roomId, setRoomId] = useState(() => readString(STORAGE.room, "default"));
+  const [roomId, setRoomId] = useState(() => initialMeshRoomId(appConfig));
   const [myName, setMyName] = useState(() => readString(STORAGE.name, randomWalkerName()));
   const [stayTogether, setStayTogether] = useState(() => readBool(STORAGE.stayTogether, true));
   const [vibration, setVibration] = useState(() => readNumber(STORAGE.vibration, 0.5));
